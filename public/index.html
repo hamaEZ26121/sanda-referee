@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wushu Sanda Referee System | 散打</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#eef1f8;--bg2:#dfe5f3;--card:rgba(255,255,255,.85);--tx:#0f1a33;--mu:#5a6684;--bd:rgba(20,40,90,.15);--red:#d62839;--blue:#1d5fd6;--gold:#b8860b;--glow:none;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0a1030;--bg2:#1b2a6b;--card:rgba(255,255,255,.07);--tx:#eef2ff;--mu:#9aa7d6;--bd:rgba(150,175,255,.22);--red:#ff4d5e;--blue:#4d93ff;--gold:#f0c24a;--glow:0 0 18px rgba(120,170,255,.8);color-scheme:dark}}
@@ -69,13 +70,13 @@ td,th{padding:6px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weig
 .aw .r{--c:#d62839}.aw .b{--c:#1d5fd6}.aw button:disabled{opacity:.3}.aw button.rec{outline:4px solid var(--gold)}
 .sub{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px;font-size:14px;color:var(--mu)}
 .nm{width:48%;background:transparent;border:0;border-bottom:1px dashed var(--bd);color:var(--tx);padding:4px;font-size:15px;text-align:center}
-.mini{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-weight:800;direction:ltr}
+.mini{border-radius:18px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-weight:800;direction:ltr}
 .mini .r{color:var(--red);font-size:26px}.mini .b{color:var(--blue);font-size:26px}.mini .t{font-size:24px;text-shadow:var(--glow)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:6px;direction:ltr;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:340px}
-.half{border-radius:20px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;transition:filter .1s}
+.half{border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 100%,#fff 14%),var(--c) 55%,color-mix(in srgb,var(--c) 100%,#000 38%));border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;transition:filter .1s}
 .half.r{--c:#d62839}.half.b{--c:#1d5fd6}.half.fl{filter:brightness(1.45)}.half.dis{opacity:.35}
 .half .nn{font-size:18px;font-weight:700;opacity:.9;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.half{position:relative}.half .big{font-size:min(34vw,200px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 18px rgba(0,0,0,.35)}.half .rds{font-size:15px;font-weight:700;opacity:.85;min-height:20px;text-align:center;padding:0 6px}.half .pp{position:absolute;top:14px;inset-inline:0;text-align:center;font-size:56px;font-weight:800;line-height:1;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.4)}.half .nn{font-size:22px}.mini .t{font-size:34px}
+.half{position:relative}.half .big{font-size:min(34vw,200px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 18px rgba(0,0,0,.35)}.half .rds{font-size:15px;font-weight:700;opacity:.85;min-height:20px;text-align:center;padding:0 6px}.half .pp{position:absolute;top:14px;inset-inline:0;text-align:center;font-size:56px;font-weight:800;line-height:1;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.4)}.half .nn{font-size:20px;letter-spacing:.04em;background:rgba(0,0,0,.25);padding:6px 16px;border-radius:999px}.half:active{transform:scale(.985)}.mini .t{font-size:34px}
 .pj .wt{border-color:var(--gold);box-shadow:0 0 8px var(--gold)}
 .rq{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-weight:700;flex-wrap:wrap}
 .rq .btn{padding:8px 12px;font-size:14px}
@@ -132,6 +133,27 @@ body{background:linear-gradient(160deg,rgba(10,16,48,.9),rgba(27,42,107,.82)),ur
 .hero h2{filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))}
 .heroin{padding:22px 14px 150px}
 .hero p{color:#cfd8ff}
+
+/* ---- corner judge screen: navy glass style ---- */
+body.vj{background:hsl(222 47% 8%);background-image:radial-gradient(900px 500px at 15% -10%,hsl(0 84% 60%/.16),transparent 60%),radial-gradient(900px 500px at 85% 110%,hsl(217 91% 60%/.18),transparent 60%);font-family:Inter,system-ui,sans-serif;color:hsl(210 40% 98%)}
+body.vj .mini{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.3);border-radius:1rem;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 hsl(210 40% 98%/.1);padding:8px 14px}
+body.vj .mini .r{color:hsl(0 84% 70%);text-shadow:0 0 14px hsl(0 84% 60%/.7)}
+body.vj .mini .b{color:hsl(217 91% 70%);text-shadow:0 0 14px hsl(217 91% 60%/.7)}
+body.vj .mini .t{color:hsl(210 40% 98%);letter-spacing:.04em;text-shadow:0 0 16px hsl(217 91% 60%/.6)}
+body.vj .half{border-radius:1.25rem;background:linear-gradient(155deg,hsl(var(--pc)/.30),hsl(222 47% 12%/.65) 70%);border:1px solid hsl(var(--pc)/.55);backdrop-filter:blur(14px);box-shadow:0 0 36px hsl(var(--pc)/.28),inset 0 1px 0 hsl(210 40% 98%/.14),inset 0 0 60px hsl(var(--pc)/.12)}
+body.vj .half.r{--pc:0 84% 60%}body.vj .half.b{--pc:217 91% 60%}
+body.vj .half .nn{background:hsl(222 47% 12%/.7);border:1px solid hsl(222 47% 30%/.4);color:hsl(210 40% 98%);font-weight:600}
+body.vj .half .big{color:#fff;text-shadow:0 0 30px hsl(var(--pc)/.9),0 0 8px hsl(var(--pc)/.6)}
+body.vj .half .rds{color:hsl(215 20% 75%)}
+body.vj .half .pp{color:hsl(45 93% 60%);text-shadow:0 0 18px hsl(45 93% 47%/.8)}
+body.vj .half.fl{filter:brightness(1.35)}body.vj .half.dis{opacity:.5}
+body.vj .note{color:hsl(215 20% 65%)}
+body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.3)}
+
+/* ---- judge screen: landscape / auto-rotate ---- */
+@media(orientation:landscape){body.vj #hd{display:none!important}body.vj .wrap{padding:6px 10px}body.vj .split{min-height:0;height:calc(100vh - 124px);height:calc(100dvh - 124px)}body.vj .half .big{font-size:min(16vw,32vh)}body.vj .half .pp{font-size:38px}}
+#stage.rot{position:fixed;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg);z-index:40;padding:6px 10px;overflow:hidden;background:hsl(222 47% 8%);background-image:radial-gradient(900px 500px at 15% -10%,hsl(0 84% 60%/.16),transparent 60%),radial-gradient(900px 500px at 85% 110%,hsl(217 91% 60%/.18),transparent 60%)}
+#stage.rot .split{min-height:0;height:calc(100vw - 124px)}#stage.rot .half .big{font-size:min(16vh,32vw)}#stage.rot .half .pp{font-size:38px}
 </style>
 </head>
 <body>
@@ -241,7 +263,7 @@ back:"Back",create:"Create ring",join:"Join",openb:"Open",fnChief:"Create new ri
 needName:"Enter your name",needCode:"Enter the 4-letter ring code",full:"The ring is full. 5 corner judges have already joined.",nof:"Ring not found. Check the code.",taken:"Cannot join: ring not found or seat already taken.",
 pennote:"Each penalty gives its points to the other fighter.",
 hpts:"Points",hpen:"Penalties",penof:"Penalties:",basic:"BASIC",tech:"TECHNICAL",reqt:"Join requests",acc:"Accept",rej:"Reject",accall:"Accept all",
-gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges average",rpt:"Recorder points",pcnt:"Penalties",tbp:"tie broken by fewer penalties",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
+gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges (3 agreed)",rpt:"Recorder points",pcnt:"Penalties",tbp:"tie broken by fewer penalties",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
 ar:{ttl:"نظام تحكيم ووشو ساندا",sub:"الجامعة التونسية للووشو كونغ فو",hh:"دخول الحكام",hp:"أنشئ حلبة أو انضم بالرمز.",
 c1:"إنشاء حلبة جديدة",c1p:"افتح نزالاً كرئيس للحكام وستحصل على رمز من 4 أحرف لمشاركته.",cname:"اسم رئيس الحكام",mk:"إنشاء الحلبة",
 c2:"الانضمام إلى حلبة",c2p:"أدخل رمز الحلبة واختر مقعدك.",code:"رمز الحلبة",name:"اسمك",
@@ -262,7 +284,7 @@ back:"رجوع",create:"إنشاء الحلبة",join:"انضمام",openb:"فت
 needName:"أدخل اسمك",needCode:"أدخل رمز الحلبة (4 أحرف)",full:"الحلبة ممتلئة. انضم 5 حكام أركان بالفعل.",nof:"الحلبة غير موجودة. تحقق من الرمز.",taken:"تعذر الانضمام: الحلبة غير موجودة أو المقعد محجوز.",
 pennote:"كل عقوبة تمنح نقاطها للاعب الآخر.",
 hpts:"النقاط",hpen:"العقوبات",penof:"عقوبات:",basic:"أساسية",tech:"فنية",reqt:"طلبات الانضمام",acc:"قبول",rej:"رفض",accall:"قبول الكل",
-gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"معدل الحكام",rpt:"نقاط المسجّل",pcnt:"العقوبات",tbp:"الحسم بأقل عقوبات",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
+gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"نقاط الحكام (اتفاق 3)",rpt:"نقاط المسجّل",pcnt:"العقوبات",tbp:"الحسم بأقل عقوبات",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
 };
 const MAXR=3,DUR=120,WIN=3000,PROPT=8000,NEED=3,DBL=350,ROLES=["chief","j1","j2","j3","j4","j5","rec","board"];
 const $=id=>document.getElementById(id);
@@ -274,7 +296,8 @@ let myName="";try{lang=localStorage.getItem("sanda-lang")||"en";myName=localStor
 const t=()=>T[lang];
 const jt0=()=>{const o={};for(let i=1;i<=5;i++)o["j"+i]={r:[0,0,0],b:[0,0,0]};return o};
 const CATS=["اشبال","اداني","صغار اداني","شباب","اكابر"];
-const fresh=()=>({cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
+const AGW=2000;
+const fresh=()=>({ag:{r:[0,0,0],b:[0,0,0]},cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const M=()=>view==="chief"?S:G;
@@ -283,7 +306,7 @@ const nm=(m,k)=>((k==="r"?m.rn:m.bn)||(k==="r"?t().red:t().blue));
 const jtap=(m,j,k,rd)=>(m.jt&&m.jt[j]&&m.jt[j][k]&&m.jt[j][k][rd-1])||0;
 const tl=(m,j,k,rd)=>jtap(m,j,k,rd);
 const recp=(m,k,rd)=>((m.pts&&m.pts[k]&&m.pts[k][rd-1])||0);
-const jav=(m,k,rd)=>{let s=0,n=0;for(let j=1;j<=5;j++){if(m.ok&&m.ok["j"+j]){n++;s+=tl(m,"j"+j,k,rd)}}return n?s/n:0};
+const jav=(m,k,rd)=>((m.ag&&m.ag[k]&&m.ag[k][rd-1])||0);
 const avg=(m,k,rd)=>jav(m,k,rd)+recp(m,k,rd);
 const cur=(m,k)=>avg(m,k,m.round);
 const fn=x=>{x=Math.round(x*10)/10;return Number.isInteger(x)?String(x):x.toFixed(1)};
@@ -338,8 +361,13 @@ function onInput(id,x){
  if(!S.ok[id]||!canScore())return;
  if(id==="rec"){if(PEN[x.type]){award(x.k,x.type,"T");push();render()}return}
  const j=+id.slice(1);if(!S.run||!(j>=1&&j<=5)||!(x.pts===1||x.pts===2)||(x.k!=="r"&&x.k!=="b"))return;
- S.votes["j"+j]={k:x.k,pts:x.pts,at:Date.now()};
+ const now=Date.now();
+ S.votes["j"+j]={k:x.k,pts:x.pts,at:now};
  S.jt["j"+j][x.k][S.round-1]+=x.pts;
+ const agr=[];for(let q=1;q<=5;q++){const v=S.votes["j"+q];if(v&&!v.used&&v.k===x.k&&now-v.at<=AGW)agr.push(q)}
+ if(agr.length>=NEED){const pts=Math.min(...agr.map(q=>S.votes["j"+q].pts));agr.forEach(q=>{S.votes["j"+q].used=true});
+  S.ag=S.ag||{r:[0,0,0],b:[0,0,0]};S.ag[x.k][S.round-1]+=pts;
+  S.log.unshift({k:x.k,who:x.k,type:"pt",pts,rd:S.round,t:Math.round(S.left),by:agr.join(","),ag:true});S.log=S.log.slice(0,60)}
  push();render();
 }
 function finishRound(w,gap){
@@ -366,7 +394,7 @@ const undo=()=>{S.pend=null;const e=S.log.shift();if(!e)return;
  undoOne(e);push();render()};
 const undoOne=e=>{
  if(e.win){S.over=false;S.done[S.round-1]=null;S.rw[e.win]=e.prev||0;S.msg=""}
- else{S.pts[e.who][e.rd-1]-=e.pts;if(PEN[e.type]&&S.pen&&S.pen[e.k])S.pen[e.k][e.type]=Math.max(0,(S.pen[e.k][e.type]||0)-1)}
+ else{(e.ag?S.ag[e.who]:S.pts[e.who])[e.rd-1]-=e.pts;if(PEN[e.type]&&S.pen&&S.pen[e.k])S.pen[e.k][e.type]=Math.max(0,(S.pen[e.k][e.type]||0)-1)}
  };
 const reset=()=>{if(confirm(t().confirm)){const ok=S.ok;S=fresh();S.ok=ok||{};push();render()}};
 let lastAsk=0;
@@ -461,7 +489,7 @@ function render(){
  $("ttl").innerHTML=L.ttl+"<small>"+L.sub+"</small>";$("lang").textContent=lang==="en"?"العربية":"English";
  const home=view==="home";
  $("v-home").classList.toggle("show",home);$("stage").style.display=home?"none":"block";
- $("stage").classList.toggle("big",view==="board");$("hd").style.display=view==="board"?"none":"flex";
+ document.body.classList.toggle("vj",view[0]==="j");applyRot();$("stage").classList.toggle("big",view==="board");$("hd").style.display=view==="board"?"none":"flex";
  if(home){
   $("hh").textContent=L.hh;$("hp").textContent=L.hp;
   const R={chief:[L.rChief,L.rChiefS],corner:[L.judge,L.rCornerS],rec:[L.rec,L.rRecS],board:[L.board,L.rBoardS]};
@@ -564,7 +592,7 @@ function render(){
   document.querySelectorAll("#pen2 i").forEach(i=>{const c=i.dataset.c;i.textContent=((m.pen&&m.pen[c[0]]&&m.pen[c[0]][c.slice(1)])||0)});
   document.querySelectorAll("#pen2 button").forEach(b=>b.disabled=!open);
  }else if(view==="board"){
-  const e=m.log[0];$("last").textContent=e?L.ev[e.type]+" · "+nm(m,e.k)+(e.pts?" → "+nm(m,e.who)+" +"+e.pts:""):"";
+  $("last").textContent="";
  }else{
   $("mr").textContent=(m.rw&&m.rw.r)||0;$("mb").textContent=(m.rw&&m.rw.b)||0;$("sr").textContent=fn(tl(m,view,"r",m.round));$("sb").textContent=fn(tl(m,view,"b",m.round));
   ["r","b"].forEach(k=>{let a=[];for(let i=1;i<=m.round;i++)a.push("R"+i+": "+fn(tl(m,view,k,i)));$(k==="r"?"rr":"rb").textContent=a.join("  ·  ")});$("mt").textContent=fmt(left);
@@ -573,6 +601,15 @@ function render(){
   if(!$("jnote").textContent)$("jnote").textContent=jOK()?L.tapHint:L.stopped;
  }
 }
+
+/* auto-rotate: lock landscape where the browser allows it, else rotate the layout */
+function applyRot(){const st=$("stage");if(!st)return;const need=view[0]==="j"&&matchMedia("(orientation:portrait)").matches;st.classList.toggle("rot",need)}
+addEventListener("resize",applyRot);addEventListener("orientationchange",()=>setTimeout(applyRot,150));
+let lockTried=false;
+document.addEventListener("pointerdown",()=>{if(lockTried||view[0]!=="j")return;lockTried=true;
+ try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;const pr=f?f.call(d):null;
+  const lk=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").then(applyRot).catch(()=>{})}catch(e){}};
+  if(pr&&pr.then)pr.then(lk).catch(()=>{});else lk()}catch(e){}},{once:false});
 init();
 </script>
 </body>
