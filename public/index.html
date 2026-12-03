@@ -154,6 +154,7 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 @media(orientation:landscape){body.vj #hd{display:none!important}body.vj .wrap{padding:6px 10px}body.vj .split{min-height:0;height:calc(100vh - 124px);height:calc(100dvh - 124px)}body.vj .half .big{font-size:min(16vw,32vh)}body.vj .half .pp{font-size:38px}}
 #stage.rot{position:fixed;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg);z-index:40;padding:6px 10px;overflow:hidden;background:hsl(222 47% 8%);background-image:radial-gradient(900px 500px at 15% -10%,hsl(0 84% 60%/.16),transparent 60%),radial-gradient(900px 500px at 85% 110%,hsl(217 91% 60%/.18),transparent 60%)}
 #stage.rot .split{min-height:0;height:calc(100vw - 124px)}#stage.rot .half .big{font-size:min(16vh,32vw)}#stage.rot .half .pp{font-size:38px}
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fd input{width:100%;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -214,7 +215,8 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 <div class="glass card" id="reqc" style="display:none;border-color:var(--gold)"><h4 id="hreq"></h4><div id="reqs"></div><div class="ctl"><button class="btn main" id="accall"></button></div></div>
 <div class="glass card"><h4 id="hin"></h4><div class="pj" id="pj"></div><div class="prop" id="lead"></div><div class="tbl"><table id="jtbl"></table></div></div>
 <div class="ctl"><button class="btn main" id="start"></button><button class="btn" id="end"></button><button class="btn" id="next"></button><button class="btn" id="undo"></button><button class="btn" id="reset"></button></div>
-<div class="glass card" style="text-align:center"><select class="nm" id="cat"></select><input class="nm" id="rn"> <input class="nm" id="bn"></div>
+<div class="glass card" style="text-align:center"><select class="nm" id="cat"></select><input class="nm" id="rn"> <input class="nm" id="bn">
+<div class="fd"><div><input class="nm" id="ra"><input class="nm" id="rwt" type="number" inputmode="decimal" min="0" step="0.1"></div><div><input class="nm" id="ba"><input class="nm" id="bwt" type="number" inputmode="decimal" min="0" step="0.1"></div></div></div>
 <div class="glass card"><h4 id="hsum"></h4><div class="tbl"><table id="tbl"></table></div></div>
 <div class="glass card"><h4 id="hlog"></h4><div class="log" id="log"></div></div>
 </div>
@@ -263,7 +265,7 @@ back:"Back",create:"Create ring",join:"Join",openb:"Open",fnChief:"Create new ri
 needName:"Enter your name",needCode:"Enter the 4-letter ring code",full:"The ring is full. 5 corner judges have already joined.",nof:"Ring not found. Check the code.",taken:"Cannot join: ring not found or seat already taken.",
 pennote:"Each penalty gives its points to the other fighter.",
 hpts:"Points",hpen:"Penalties",penof:"Penalties:",basic:"BASIC",tech:"TECHNICAL",reqt:"Join requests",acc:"Accept",rej:"Reject",accall:"Accept all",
-gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges (3 agreed)",rpt:"Recorder points",pcnt:"Penalties",tbp:"tie broken by fewer penalties",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
+gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges (3 agreed)",rpt:"Recorder points",pcnt:"Warnings + cautions",tbp:"tie broken by fewer warnings and cautions",tbw:"tie broken by lower weight",assoc:"Association",wt:"Weight (kg)",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
 ar:{ttl:"نظام تحكيم ووشو ساندا",sub:"الجامعة التونسية للووشو كونغ فو",hh:"دخول الحكام",hp:"أنشئ حلبة أو انضم بالرمز.",
 c1:"إنشاء حلبة جديدة",c1p:"افتح نزالاً كرئيس للحكام وستحصل على رمز من 4 أحرف لمشاركته.",cname:"اسم رئيس الحكام",mk:"إنشاء الحلبة",
 c2:"الانضمام إلى حلبة",c2p:"أدخل رمز الحلبة واختر مقعدك.",code:"رمز الحلبة",name:"اسمك",
@@ -284,7 +286,7 @@ back:"رجوع",create:"إنشاء الحلبة",join:"انضمام",openb:"فت
 needName:"أدخل اسمك",needCode:"أدخل رمز الحلبة (4 أحرف)",full:"الحلبة ممتلئة. انضم 5 حكام أركان بالفعل.",nof:"الحلبة غير موجودة. تحقق من الرمز.",taken:"تعذر الانضمام: الحلبة غير موجودة أو المقعد محجوز.",
 pennote:"كل عقوبة تمنح نقاطها للاعب الآخر.",
 hpts:"النقاط",hpen:"العقوبات",penof:"عقوبات:",basic:"أساسية",tech:"فنية",reqt:"طلبات الانضمام",acc:"قبول",rej:"رفض",accall:"قبول الكل",
-gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"نقاط الحكام (اتفاق 3)",rpt:"نقاط المسجّل",pcnt:"العقوبات",tbp:"الحسم بأقل عقوبات",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
+gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"نقاط الحكام (اتفاق 3)",rpt:"نقاط المسجّل",pcnt:"الإنذارات + التنبيهات",tbp:"الحسم بأقل إنذارات وتنبيهات",tbw:"الحسم بالوزن الأخف",assoc:"الجمعية",wt:"الوزن (كغ)",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
 };
 const MAXR=3,DUR=120,WIN=3000,PROPT=8000,NEED=3,DBL=350,ROLES=["chief","j1","j2","j3","j4","j5","rec","board"];
 const $=id=>document.getElementById(id);
@@ -297,7 +299,7 @@ const t=()=>T[lang];
 const jt0=()=>{const o={};for(let i=1;i<=5;i++)o["j"+i]={r:[0,0,0],b:[0,0,0]};return o};
 const CATS=["اشبال","اداني","صغار اداني","شباب","اكابر"];
 const AGW=2000;
-const fresh=()=>({ag:{r:[0,0,0],b:[0,0,0]},cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
+const fresh=()=>({rwt:"",bwt:"",ra:"",ba:"",ag:{r:[0,0,0],b:[0,0,0]},cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const M=()=>view==="chief"?S:G;
@@ -377,13 +379,15 @@ function finishRound(w,gap){
  if(S.rw.r===2||S.rw.b===2||(S.round===MAXR&&w)){const win=S.rw.r>S.rw.b?"r":"b";S.over=true;S.msg=nm(S,win)+" "+t().wins}
  push();render();
 }
-const penCount=(m,k,rd)=>(m.log||[]).filter(e=>e.rd===rd&&e.k===k&&PEN[e.type]&&!PEN[e.type].end).length;
+const penCount=(m,k,rd)=>(m.log||[]).filter(e=>e.rd===rd&&e.k===k&&(e.type==="warn"||e.type==="caut")).length;
 function computeResult(){
  const per={};let r=0,b=0,d=0;
  for(let j=1;j<=5;j++){const id="j"+j,x=tl(S,id,"r",S.round),y=tl(S,id,"b",S.round);per[id]=x>y?"r":y>x?"b":"d";if(x>y)r++;else if(y>x)b++;else d++}
  const r1=x=>Math.round(x*10)/10,tr=r1(avg(S,"r",S.round)),tb=r1(avg(S,"b",S.round)),pr=penCount(S,"r",S.round),pb=penCount(S,"b",S.round);
  let win=tr>tb?"r":tb>tr?"b":null,tbk=false;
- if(!win&&pr!==pb){win=pr<pb?"r":"b";tbk=true}
+ if(!win&&pr!==pb){win=pr<pb?"r":"b";tbk="pen"}
+ const wr=parseFloat(S.rwt),wb=parseFloat(S.bwt);
+ if(!win&&wr>0&&wb>0&&wr!==wb){win=wr<wb?"r":"b";tbk="wt"}
  return{round:S.round,r,b,d,per,win,tr,tb,pr,pb,tbk};
 }
 const endRound=()=>{if(!S||S.res||S.done[S.round-1]||S.over)return;S.run=false;S.votes={};S.res=computeResult();push();render()};
@@ -479,6 +483,7 @@ $("pendm").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b||!S||!S.
 $("resm").onclick=e=>{const b=e.target.closest("button[data-w]");if(!b||!S||!S.res)return;const w=b.dataset.w;S.res=null;finishRound(w==="d"?null:w)};
 $("lang").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("sanda-lang",lang)}catch(e){}render()};
 $("cat").onchange=e=>{if(S){S.cat=e.target.value;push();render()}};
+["ra","rwt","ba","bwt"].forEach(id=>{$(id).oninput=e=>{if(S){S[id]=e.target.value;push();render()}}});
 $("rn").oninput=e=>{if(S){S.rn=e.target.value;push()}};$("bn").oninput=e=>{if(S){S.bn=e.target.value;push()}};
 $("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark"};
 
@@ -517,7 +522,7 @@ function render(){
  const left=leftNow(m);
  $("rnd").textContent=L.round+" "+m.round+" "+L.of+" "+MAXR+(m.cat?" · "+m.cat:"");
  $("time").textContent=fmt(left);$("time").classList.toggle("low",left<=10&&left>0);
- $("rs").textContent=fn(cur(m,"r"));$("bs").textContent=fn(cur(m,"b"));$("brn").textContent=nm(m,"r");$("bbn").textContent=nm(m,"b");
+ $("rs").textContent=fn(cur(m,"r"));$("bs").textContent=fn(cur(m,"b"));$("brn").textContent=nm(m,"r")+(m.ra?" · "+m.ra:"");$("bbn").textContent=nm(m,"b")+(m.ba?" · "+m.ba:"");
  $("banner").textContent=m.msg;$("banner").classList.toggle("show",!!m.msg);
  const open=!m.over&&!m.done[m.round-1]&&!m.res&&!m.pend;
  const seat=isJ||view==="rec",ap=!!(m.ok&&m.ok[view]);
@@ -553,7 +558,7 @@ function render(){
     let q='<div class="mbox"><h3>'+L.resT+" "+R.round+'</h3><div class="cnt">'+cn("r")+" <b>"+R.r+"</b> · "+cn("b")+" <b>"+R.b+"</b> · "+L.draw+" <b>"+R.d+'</b></div><div class="jd">';
     for(let j=1;j<=5;j++){const v=R.per["j"+j];q+='<i style="background:'+(v==="r"?cl("r"):v==="b"?cl("b"):"var(--bd)")+'"></i>'}
     q+="</div>";
-    q+='<div class="cnt">'+L.tot+": "+cn("r")+" <b>"+fn(R.tr)+"</b> · "+cn("b")+" <b>"+fn(R.tb)+"</b></div><div class=\"cnt\">"+L.pcnt+": "+cn("r")+" <b>"+R.pr+"</b> · "+cn("b")+" <b>"+R.pb+"</b>"+(R.tbk?" — "+L.tbp:"")+"</div>";
+    q+='<div class="cnt">'+L.tot+": "+cn("r")+" <b>"+fn(R.tr)+"</b> · "+cn("b")+" <b>"+fn(R.tb)+"</b></div><div class=\"cnt\">"+L.pcnt+": "+cn("r")+" <b>"+R.pr+"</b> · "+cn("b")+" <b>"+R.pb+"</b>"+(R.tbk?" — "+(R.tbk==="wt"?L.tbw:L.tbp):"")+"</div>";
     if(w)q+='<button class="winb" data-w="'+w+'" style="--c:'+cl(w)+'">'+cn(w)+" "+L.resC+'</button><div class="oth"><button data-w="'+o+'">'+L.resO+": "+cn(o)+'</button><button data-w="d">'+L.draw+"</button></div>";
     else q+='<div class="cnt">'+L.resTie+'</div><button class="winb" data-w="r" style="--c:'+cl("r")+'">'+cn("r")+'</button><button class="winb" data-w="b" style="--c:'+cl("b")+'">'+cn("b")+'</button><div class="oth"><button data-w="d">'+L.draw+"</button></div>";
     rm.innerHTML=q+"</div>"}}
@@ -561,7 +566,8 @@ function render(){
   $("end").textContent=L.end;$("end").disabled=!open;
   $("next").textContent=L.next;$("next").disabled=!fin||m.over||m.round>=MAXR;
   $("undo").textContent=L.undo;$("undo").disabled=!m.log.length;$("reset").textContent=L.reset;
-  $("rn").placeholder=L.red;$("bn").placeholder=L.blue;
+  $("rn").placeholder=L.red;$("bn").placeholder=L.blue;$("ra").placeholder=L.assoc;$("ba").placeholder=L.assoc;$("rwt").placeholder=L.wt;$("bwt").placeholder=L.wt;
+  ["ra","rwt","ba","bwt"].forEach(id=>{if(document.activeElement!==$(id))$(id).value=m[id]||""});
   const cs=$("cat");if(cs.dataset.l!==lang){cs.dataset.l=lang;cs.innerHTML='<option value="">'+L.cat+'</option>'+CATS.map(c=>'<option value="'+c+'">'+c+'</option>').join("")}
   if(document.activeElement!==cs)cs.value=m.cat||"";
   if(document.activeElement!==$("rn"))$("rn").value=m.rn;if(document.activeElement!==$("bn"))$("bn").value=m.bn;
