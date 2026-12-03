@@ -155,6 +155,11 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 #stage.rot{position:fixed;top:0;left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg);z-index:40;padding:6px 10px;overflow:hidden;background:hsl(222 47% 8%);background-image:radial-gradient(900px 500px at 15% -10%,hsl(0 84% 60%/.16),transparent 60%),radial-gradient(900px 500px at 85% 110%,hsl(217 91% 60%/.18),transparent 60%)}
 #stage.rot .split{min-height:0;height:calc(100vw - 124px)}#stage.rot .half .big{font-size:min(16vh,32vw)}#stage.rot .half .pp{font-size:38px}
 .fd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fd input{width:100%;margin-bottom:6px}
+.av{width:68px;height:68px;border-radius:50%;margin:0 auto 6px;background:rgba(255,255,255,.08) center/cover no-repeat;border:3px solid var(--c,var(--gold));box-shadow:0 0 16px var(--c,transparent);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--mu);overflow:hidden}
+.av.r{--c:var(--red)}.av.b{--c:var(--blue)}
+.big .av{width:min(15vw,30vh);height:min(15vw,30vh);font-size:min(7vw,14vh);border-width:5px}
+.phs{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.phs label{cursor:pointer}.phs .av{margin:0;width:56px;height:56px;font-size:22px}.phs button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -203,9 +208,9 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 <div id="stage" style="display:none">
 <div class="who"><span id="who"></span><span class="ring" id="ringc"></span></div>
 <div class="glass bar" id="bar">
-<div class="s r"><small id="brn"></small><span id="rs">0</span></div>
+<div class="s r"><div class="av r" id="rav"></div><small id="brn"></small><span id="rs">0</span></div>
 <div class="mid"><div class="rnd" id="rnd"></div><div class="time" id="time">2:00</div></div>
-<div class="s b"><small id="bbn"></small><span id="bs">0</span></div>
+<div class="s b"><div class="av b" id="bav"></div><small id="bbn"></small><span id="bs">0</span></div>
 </div>
 <div class="banner" id="banner"></div>
 <div class="note" id="wait"></div>
@@ -216,7 +221,7 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 <div class="glass card"><h4 id="hin"></h4><div class="pj" id="pj"></div><div class="prop" id="lead"></div><div class="tbl"><table id="jtbl"></table></div></div>
 <div class="ctl"><button class="btn main" id="start"></button><button class="btn" id="end"></button><button class="btn" id="next"></button><button class="btn" id="undo"></button><button class="btn" id="reset"></button></div>
 <div class="glass card" style="text-align:center"><select class="nm" id="cat"></select><input class="nm" id="rn"> <input class="nm" id="bn">
-<div class="fd"><div><input class="nm" id="ra"><input class="nm" id="rwt" type="number" inputmode="decimal" min="0" step="0.1"></div><div><input class="nm" id="ba"><input class="nm" id="bwt" type="number" inputmode="decimal" min="0" step="0.1"></div></div></div>
+<div class="fd"><div><input class="nm" id="ra"><input class="nm" id="rwt" type="number" inputmode="decimal" min="0" step="0.1"><div class="phs"><label><div class="av r" id="rpv">+</div><input type="file" accept="image/*" id="rph" hidden></label><button type="button" id="rpx">✕</button></div></div><div><input class="nm" id="ba"><input class="nm" id="bwt" type="number" inputmode="decimal" min="0" step="0.1"><div class="phs"><label><div class="av b" id="bpv">+</div><input type="file" accept="image/*" id="bph" hidden></label><button type="button" id="bpx">✕</button></div></div></div></div>
 <div class="glass card"><h4 id="hsum"></h4><div class="tbl"><table id="tbl"></table></div></div>
 <div class="glass card"><h4 id="hlog"></h4><div class="log" id="log"></div></div>
 </div>
@@ -265,7 +270,7 @@ back:"Back",create:"Create ring",join:"Join",openb:"Open",fnChief:"Create new ri
 needName:"Enter your name",needCode:"Enter the 4-letter ring code",full:"The ring is full. 5 corner judges have already joined.",nof:"Ring not found. Check the code.",taken:"Cannot join: ring not found or seat already taken.",
 pennote:"Each penalty gives its points to the other fighter.",
 hpts:"Points",hpen:"Penalties",penof:"Penalties:",basic:"BASIC",tech:"TECHNICAL",reqt:"Join requests",acc:"Accept",rej:"Reject",accall:"Accept all",
-gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges (3 agreed)",rpt:"Recorder points",pcnt:"Warnings + cautions",tbp:"tie broken by fewer warnings and cautions",tbw:"tie broken by lower weight",assoc:"Association",wt:"Weight (kg)",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
+gatew:"Waiting for the chief referee to accept you…",gaterej:"The chief referee rejected your request.",askagain:"Ask again",confirmEnd:"This ends the bout. Continue?",cat:"Category",jav:"Judges (average of 5)",rpt:"Recorder points",pcnt:"Warnings + cautions",tbp:"tie broken by fewer warnings and cautions",tbw:"tie broken by lower weight",assoc:"Association",wt:"Weight (kg)",pendOut:"went out of the ring twice in this round — confirm loss of the round?",pendWarn:"received 3 warnings — confirm loss of the bout?",pendOk:"Confirm",pendNo:"Cancel (undo)",pendWait:"Waiting for the chief referee’s confirmation…"},
 ar:{ttl:"نظام تحكيم ووشو ساندا",sub:"الجامعة التونسية للووشو كونغ فو",hh:"دخول الحكام",hp:"أنشئ حلبة أو انضم بالرمز.",
 c1:"إنشاء حلبة جديدة",c1p:"افتح نزالاً كرئيس للحكام وستحصل على رمز من 4 أحرف لمشاركته.",cname:"اسم رئيس الحكام",mk:"إنشاء الحلبة",
 c2:"الانضمام إلى حلبة",c2p:"أدخل رمز الحلبة واختر مقعدك.",code:"رمز الحلبة",name:"اسمك",
@@ -286,7 +291,7 @@ back:"رجوع",create:"إنشاء الحلبة",join:"انضمام",openb:"فت
 needName:"أدخل اسمك",needCode:"أدخل رمز الحلبة (4 أحرف)",full:"الحلبة ممتلئة. انضم 5 حكام أركان بالفعل.",nof:"الحلبة غير موجودة. تحقق من الرمز.",taken:"تعذر الانضمام: الحلبة غير موجودة أو المقعد محجوز.",
 pennote:"كل عقوبة تمنح نقاطها للاعب الآخر.",
 hpts:"النقاط",hpen:"العقوبات",penof:"عقوبات:",basic:"أساسية",tech:"فنية",reqt:"طلبات الانضمام",acc:"قبول",rej:"رفض",accall:"قبول الكل",
-gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"نقاط الحكام (اتفاق 3)",rpt:"نقاط المسجّل",pcnt:"الإنذارات + التنبيهات",tbp:"الحسم بأقل إنذارات وتنبيهات",tbw:"الحسم بالوزن الأخف",assoc:"الجمعية",wt:"الوزن (كغ)",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
+gatew:"بانتظار قبول رئيس الحكام لك…",gaterej:"رفض رئيس الحكام طلبك.",askagain:"اطلب مجدداً",confirmEnd:"سينتهي النزال. هل تريد المتابعة؟",cat:"الفئة",jav:"معدل الحكام الخمسة",rpt:"نقاط المسجّل",pcnt:"الإنذارات + التنبيهات",tbp:"الحسم بأقل إنذارات وتنبيهات",tbw:"الحسم بالوزن الأخف",assoc:"الجمعية",wt:"الوزن (كغ)",pendOut:"خرج من الحلبة مرتين في هذه الجولة — تأكيد خسارة الجولة؟",pendWarn:"حصل على 3 إنذارات — تأكيد خسارة النزال؟",pendOk:"تأكيد",pendNo:"إلغاء (تراجع)",pendWait:"بانتظار تأكيد رئيس الحكام…"}
 };
 const MAXR=3,DUR=120,WIN=3000,PROPT=8000,NEED=3,DBL=350,ROLES=["chief","j1","j2","j3","j4","j5","rec","board"];
 const $=id=>document.getElementById(id);
@@ -299,7 +304,7 @@ const t=()=>T[lang];
 const jt0=()=>{const o={};for(let i=1;i<=5;i++)o["j"+i]={r:[0,0,0],b:[0,0,0]};return o};
 const CATS=["اشبال","اداني","صغار اداني","شباب","اكابر"];
 const AGW=2000;
-const fresh=()=>({rwt:"",bwt:"",ra:"",ba:"",ag:{r:[0,0,0],b:[0,0,0]},cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
+const fresh=()=>({rph:"",bph:"",rwt:"",bwt:"",ra:"",ba:"",ag:{r:[0,0,0],b:[0,0,0]},cat:"",rn:"",bn:"",round:1,left:DUR,run:false,over:false,pts:{r:[0,0,0],b:[0,0,0]},rw:{r:0,b:0},done:[],log:[],msg:"",votes:{},jt:jt0(),res:null,pen:{r:{},b:{}},ok:{},ask:{},no:{}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const M=()=>view==="chief"?S:G;
@@ -308,9 +313,10 @@ const nm=(m,k)=>((k==="r"?m.rn:m.bn)||(k==="r"?t().red:t().blue));
 const jtap=(m,j,k,rd)=>(m.jt&&m.jt[j]&&m.jt[j][k]&&m.jt[j][k][rd-1])||0;
 const tl=(m,j,k,rd)=>jtap(m,j,k,rd);
 const recp=(m,k,rd)=>((m.pts&&m.pts[k]&&m.pts[k][rd-1])||0);
-const jav=(m,k,rd)=>((m.ag&&m.ag[k]&&m.ag[k][rd-1])||0);
+const jav=(m,k,rd)=>{let t=0,n=0;for(let j=1;j<=5;j++){if(m.ok&&m.ok["j"+j]){n++;t+=tl(m,"j"+j,k,rd)}}return n?Math.round(t/n):0};
 const avg=(m,k,rd)=>jav(m,k,rd)+recp(m,k,rd);
 const cur=(m,k)=>avg(m,k,m.round);
+const tot=(m,k)=>{let t=0;for(let i=1;i<=m.round;i++)t+=avg(m,k,i);return Math.round(t)};
 const fn=x=>{x=Math.round(x*10)/10;return Number.isInteger(x)?String(x):x.toFixed(1)};
 function liveTally(m){let r=0,b=0,d=0;for(let j=1;j<=5;j++){const x=tl(m,"j"+j,"r",m.round),y=tl(m,"j"+j,"b",m.round);if(x>y)r++;else if(y>x)b++;else d++}return{r,b,d}}
 function leadText(m){const L=t(),c=liveTally(m);return L.lead+": "+L.red+" "+c.r+" · "+L.blue+" "+c.b+" · "+L.draw+" "+c.d}
@@ -366,10 +372,7 @@ function onInput(id,x){
  const now=Date.now();
  S.votes["j"+j]={k:x.k,pts:x.pts,at:now};
  S.jt["j"+j][x.k][S.round-1]+=x.pts;
- const agr=[];for(let q=1;q<=5;q++){const v=S.votes["j"+q];if(v&&!v.used&&v.k===x.k&&now-v.at<=AGW)agr.push(q)}
- if(agr.length>=NEED){const pts=Math.min(...agr.map(q=>S.votes["j"+q].pts));agr.forEach(q=>{S.votes["j"+q].used=true});
-  S.ag=S.ag||{r:[0,0,0],b:[0,0,0]};S.ag[x.k][S.round-1]+=pts;
-  S.log.unshift({k:x.k,who:x.k,type:"pt",pts,rd:S.round,t:Math.round(S.left),by:agr.join(","),ag:true});S.log=S.log.slice(0,60)}
+
  push();render();
 }
 function finishRound(w,gap){
@@ -484,6 +487,11 @@ $("resm").onclick=e=>{const b=e.target.closest("button[data-w]");if(!b||!S||!S.r
 $("lang").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("sanda-lang",lang)}catch(e){}render()};
 $("cat").onchange=e=>{if(S){S.cat=e.target.value;push();render()}};
 ["ra","rwt","ba","bwt"].forEach(id=>{$(id).oninput=e=>{if(S){S[id]=e.target.value;push();render()}}});
+function photo(file,key){if(!file||!S)return;const fr=new FileReader();
+ fr.onload=()=>{const im=new Image();im.onload=()=>{const z=160,c=document.createElement("canvas");c.width=c.height=z;const x=c.getContext("2d"),m=Math.min(im.width,im.height);
+  x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S[key]=c.toDataURL("image/jpeg",.72);push();render()};im.src=fr.result};fr.readAsDataURL(file)}
+$("rph").onchange=e=>{photo(e.target.files[0],"rph");e.target.value=""};$("bph").onchange=e=>{photo(e.target.files[0],"bph");e.target.value=""};
+$("rpx").onclick=()=>{if(S){S.rph="";push();render()}};$("bpx").onclick=()=>{if(S){S.bph="";push();render()}};
 $("rn").oninput=e=>{if(S){S.rn=e.target.value;push()}};$("bn").oninput=e=>{if(S){S.bn=e.target.value;push()}};
 $("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark"};
 
@@ -522,7 +530,9 @@ function render(){
  const left=leftNow(m);
  $("rnd").textContent=L.round+" "+m.round+" "+L.of+" "+MAXR+(m.cat?" · "+m.cat:"");
  $("time").textContent=fmt(left);$("time").classList.toggle("low",left<=10&&left>0);
- $("rs").textContent=fn(cur(m,"r"));$("bs").textContent=fn(cur(m,"b"));$("brn").textContent=nm(m,"r")+(m.ra?" · "+m.ra:"");$("bbn").textContent=nm(m,"b")+(m.ba?" · "+m.ba:"");
+ $("rs").textContent=Math.round(cur(m,"r"));$("bs").textContent=Math.round(cur(m,"b"));$("brn").textContent=nm(m,"r")+(m.ra?" · "+m.ra:"");$("bbn").textContent=nm(m,"b")+(m.ba?" · "+m.ba:"");
+[["r","rph","rav","rpv"],["b","bph","bav","bpv"]].forEach(([k,ph,a,pv])=>{const u=m[ph],ini=(nm(m,k)||"").trim().charAt(0);
+  [$(a),$(pv)].forEach((el,i)=>{el.style.backgroundImage=u?"url("+u+")":"";el.textContent=u?"":(i?"+":ini)})});
  $("banner").textContent=m.msg;$("banner").classList.toggle("show",!!m.msg);
  const open=!m.over&&!m.done[m.round-1]&&!m.res&&!m.pend;
  const seat=isJ||view==="rec",ap=!!(m.ok&&m.ok[view]);
