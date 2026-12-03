@@ -160,6 +160,13 @@ body.vj .glass{background:hsl(222 47% 12%/.6);border:1px solid hsl(222 47% 30%/.
 .big .av{width:min(15vw,30vh);height:min(15vw,30vh);font-size:min(7vw,14vh);border-width:5px}
 .phs{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
 .phs label{cursor:pointer}.phs .av{margin:0;width:56px;height:56px;font-size:22px}.phs button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer}
+body.bd .wrap{max-width:none;padding:8px 2vw}
+.av{aspect-ratio:1/1;max-width:100%;flex:none}
+.big .av{width:min(14vw,26vh);height:auto;font-size:min(6vw,12vh)}
+.big .bar{min-height:62vh}.big .bar .s{overflow:visible}
+.bar .s small{white-space:normal;overflow:visible;line-height:1.15}
+.bar .s small .as{display:block;opacity:.7;font-weight:600;font-size:.82em}
+.big .bar .s small{font-size:min(3.2vw,6vh)}
 </style>
 </head>
 <body>
@@ -502,7 +509,7 @@ function render(){
  $("ttl").innerHTML=L.ttl+"<small>"+L.sub+"</small>";$("lang").textContent=lang==="en"?"العربية":"English";
  const home=view==="home";
  $("v-home").classList.toggle("show",home);$("stage").style.display=home?"none":"block";
- document.body.classList.toggle("vj",view[0]==="j");applyRot();$("stage").classList.toggle("big",view==="board");$("hd").style.display=view==="board"?"none":"flex";
+ document.body.classList.toggle("vj",view[0]==="j");document.body.classList.toggle("bd",view==="board");applyRot();$("stage").classList.toggle("big",view==="board");$("hd").style.display=view==="board"?"none":"flex";
  if(home){
   $("hh").textContent=L.hh;$("hp").textContent=L.hp;
   const R={chief:[L.rChief,L.rChiefS],corner:[L.judge,L.rCornerS],rec:[L.rec,L.rRecS],board:[L.board,L.rBoardS]};
@@ -530,7 +537,7 @@ function render(){
  const left=leftNow(m);
  $("rnd").textContent=L.round+" "+m.round+" "+L.of+" "+MAXR+(m.cat?" · "+m.cat:"");
  $("time").textContent=fmt(left);$("time").classList.toggle("low",left<=10&&left>0);
- $("rs").textContent=Math.round(cur(m,"r"));$("bs").textContent=Math.round(cur(m,"b"));$("brn").textContent=nm(m,"r")+(m.ra?" · "+m.ra:"");$("bbn").textContent=nm(m,"b")+(m.ba?" · "+m.ba:"");
+ $("rs").textContent=Math.round(cur(m,"r"));$("bs").textContent=Math.round(cur(m,"b"));$("brn").innerHTML=esc(nm(m,"r"))+(m.ra?'<span class="as">'+esc(m.ra)+"</span>":"");$("bbn").innerHTML=esc(nm(m,"b"))+(m.ba?'<span class="as">'+esc(m.ba)+"</span>":"");
 [["r","rph","rav","rpv"],["b","bph","bav","bpv"]].forEach(([k,ph,a,pv])=>{const u=m[ph],ini=(nm(m,k)||"").trim().charAt(0);
   [$(a),$(pv)].forEach((el,i)=>{el.style.backgroundImage=u?"url("+u+")":"";el.textContent=u?"":(i?"+":ini)})});
  $("banner").textContent=m.msg;$("banner").classList.toggle("show",!!m.msg);
