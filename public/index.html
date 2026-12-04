@@ -359,7 +359,7 @@ const PEN={warn:{p:-2,g:0},caut:{p:-1,g:0},wd:{p:0,g:0,end:1},ko:{p:0,g:0,end:1}
 function endBout(k,type,by){
  const w=k==="r"?"b":"r",prev=S.rw[w];
  S.run=false;S.votes={};S.done[S.round-1]=w;S.rw[w]=2;S.over=true;
- S.msg=nm(S,w)+" "+t().wins+" · "+t().ev[type];
+ S.msg=nm(S,w)+" "+t().wins+" · "+(type==="cnt"?"3 × ":"")+t().ev[type];
  S.log.unshift({k,who:k,type,pts:0,rd:S.round,t:Math.round(S.left),by,win:w,prev});
 }
 function award(k,type,by,p,auto){
@@ -371,6 +371,7 @@ function award(k,type,by,p,auto){
  S.log.unshift({k,who,type,pts,rd:S.round,t:Math.round(S.left),by,auto:auto||undefined});S.log=S.log.slice(0,60);
  if(type==="caut"&&S.pen[k].caut%3===0)award(k,"warn",by,0,true);
  else if(type==="warn"&&S.pen[k].warn>=3){S.run=false;S.votes={};S.pend={k,type:"warn3",by}}
+ else if(type==="cnt"&&S.pen[k].cnt>=3){endBout(k,"cnt",by)}
  else if(type==="out"&&S.log.filter(e=>e.rd===S.round&&e.k===k&&e.type==="out").length>=2){S.run=false;S.votes={};S.pend={k,type:"out2",by}}
  }
 function onInput(id,x){
