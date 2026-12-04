@@ -19,3 +19,11 @@ Railway.app, Fly.io, or any VPS with Node work the same way (`node server.js`, p
 - Keep the chief referee's device open during the bout (it counts the points).
 
 Notes: scores live in server memory, so a server restart clears the ring (the chief device restores it automatically when it reconnects). Free hosts may sleep after inactivity; open the link once before the event to wake it.
+
+## Saving the result as a file
+On the chief referee screen, press **Save result file**. It downloads one stand-alone `.html` file with the full score sheet
+(both fighters, every round, each judge's score, recorder points, penalties, winner, event log).
+- It needs no server and no internet: open it on any phone or computer, e-mail it, or upload it to any file host / Drive / WhatsApp.
+- It has a Print / Save as PDF button.
+- The raw data is embedded in the file (`<script id="sanda-data">`) if you ever want to re-import it.
+Save after each bout, because the server only keeps scores in memory.
