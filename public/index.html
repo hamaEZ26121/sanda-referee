@@ -183,6 +183,13 @@ body.bd .big .bar{min-height:38vh;padding:2vh 2vw}
 .bj.pulse{border-color:var(--gold);color:var(--gold);box-shadow:0 0 4vw var(--gold)}
 .bj.r{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 3vw var(--red)}.bj.b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 3vw var(--blue)}.bj.d{background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%);border-color:#fff;color:#fff;box-shadow:0 0 3vw rgba(255,255,255,.35)}
 #bwin{text-align:center}.bw{font-size:min(5.5vw,10vh);font-weight:900;line-height:1.15}.bw.r{color:var(--red)}.bw.b{color:var(--blue)}.bw.d{color:var(--gold)}.brw{font-size:min(2.4vw,4.4vh);color:var(--mu);margin-top:1vh}
+
+/* bright corner judge screen */
+body.vj .half.r{--b1:#ff4455;--b2:#d4001a}body.vj .half.b{--b1:#4590ff;--b2:#0a4fe6}
+body.vj .half{background:linear-gradient(160deg,var(--b1),var(--b2));border:2px solid rgba(255,255,255,.6);backdrop-filter:none;box-shadow:0 0 28px var(--b2),inset 0 2px 0 rgba(255,255,255,.45)}
+body.vj .half .nn{background:rgba(0,0,0,.28);border:0;color:#fff;font-weight:700}
+body.vj .half .big{color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.35)}body.vj .half .rds{color:#fff}body.vj .half .pp{color:#fff3b0;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+body.vj .half.dis{opacity:.6}body.vj .half.fl{filter:brightness(1.25)}
 </style>
 </head>
 <body>
@@ -260,8 +267,8 @@ body.bd .big .bar{min-height:38vh;padding:2vh 2vw}
 </div>
 
 <div class="v" id="v-rec"><div id="recbody">
-<div class="glass card" id="clkc"><button class="btn main" id="rclk" style="padding:22px;font-size:22px"></button></div>
 <div class="glass card"><h4 id="hmeas"></h4><div class="tbl"><table id="mtbl"></table></div><div class="prop" id="rprop"></div></div>
+<div class="glass card" id="clkc"><button class="btn main" id="rclk" style="padding:22px;font-size:22px"></button></div>
 <div class="glass card"><h4 id="hpen"></h4><div class="note" id="pennote" style="margin:0 0 8px"></div><div class="pen2" id="pen2"></div></div>
 <div class="note" id="fnote"></div>
 </div></div>
