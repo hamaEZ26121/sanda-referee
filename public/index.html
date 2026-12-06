@@ -168,6 +168,21 @@ body.bd .wrap{max-width:none;padding:8px 2vw}
 .bar .s small .as{display:block;opacity:.7;font-weight:600;font-size:.82em}
 .big .bar .s small{font-size:min(3.2vw,6vh)}
 .time.rest,.mini .t.rest{color:var(--gold)!important}
+
+/* recorder clock, chief +/-, judge swipe, display screen */
+#cat,#rn,#bn,#ra,#ba,#rwt,#bwt{display:none!important}
+.half{touch-action:none}
+.pm{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:18px;font-weight:800;cursor:pointer;padding:0;line-height:1;vertical-align:middle}.pm:disabled{opacity:.3}.pm:active{background:var(--gold);color:#1a1200}
+body.bd #rs,body.bd #bs,body.bd #banner{display:none!important}
+body.bd .big .bar{min-height:38vh;padding:2vh 2vw}
+#jtbl td{white-space:nowrap}#jtbl td,#jtbl th{padding-left:2px;padding-right:2px}#jtbl .pm{margin:0}#jtbl .pm{width:26px;height:26px;font-size:16px}
+.bjs{display:flex;justify-content:center;gap:3vw;margin:2vh 0 1vh}
+.bj{width:min(14vw,24vh);aspect-ratio:1;border-radius:50%;border:.7vw solid var(--bd);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(6vw,11vh);font-weight:900;color:var(--mu);transition:background .3s,box-shadow .3s,border-color .3s}
+.bj b{line-height:1}.bj small{font-size:min(1.7vw,3vh);font-weight:600;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bj.off{opacity:.25}
+.bj.pulse{border-color:var(--gold);color:var(--gold);box-shadow:0 0 4vw var(--gold)}
+.bj.r{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 3vw var(--red)}.bj.b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 3vw var(--blue)}.bj.d{background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%);border-color:#fff;color:#fff;box-shadow:0 0 3vw rgba(255,255,255,.35)}
+#bwin{text-align:center}.bw{font-size:min(5.5vw,10vh);font-weight:900;line-height:1.15}.bw.r{color:var(--red)}.bw.b{color:var(--blue)}.bw.d{color:var(--gold)}.brw{font-size:min(2.4vw,4.4vh);color:var(--mu);margin-top:1vh}
 </style>
 </head>
 <body>
@@ -227,7 +242,8 @@ body.bd .wrap{max-width:none;padding:8px 2vw}
 <div class="v" id="v-chief">
 <div class="glass card" id="reqc" style="display:none;border-color:var(--gold)"><h4 id="hreq"></h4><div id="reqs"></div><div class="ctl"><button class="btn main" id="accall"></button></div></div>
 <div class="glass card"><h4 id="hin"></h4><div class="pj" id="pj"></div><div class="prop" id="lead"></div><div class="tbl"><table id="jtbl"></table></div></div>
-<div class="ctl"><button class="btn main" id="start"></button><button class="btn" id="end"></button><button class="btn" id="next"></button><button class="btn" id="undo"></button><button class="btn" id="reset"></button><button class="btn" id="save"></button></div>
+<div class="ctl"><button class="btn" id="end"></button><button class="btn" id="next"></button><button class="btn" id="undo"></button><button class="btn" id="reset"></button><button class="btn" id="save"></button></div>
+<div class="glass card" id="rostc"><h4 id="hros"></h4><div class="ctl" style="margin-top:0"><label class="btn" id="impl" style="cursor:pointer"><span id="impt"></span><input type="file" id="impf" accept=".xlsx,.csv,.tsv,.txt" hidden></label><button class="btn" id="tmpl"></button><button class="btn" id="impx" title="Clear">✕</button></div><div class="note" id="impn" style="margin:8px 0 0"></div><div class="fd" id="rsw" style="display:none"><div><select class="nm" id="rsel"></select></div><div><select class="nm" id="bsel"></select></div></div></div>
 <div class="glass card" style="text-align:center"><select class="nm" id="cat"></select><input class="nm" id="rn"> <input class="nm" id="bn">
 <div class="fd"><div><input class="nm" id="ra"><input class="nm" id="rwt" type="number" inputmode="decimal" min="0" step="0.1"><div class="phs"><label><div class="av r" id="rpv">+</div><input type="file" accept="image/*" id="rph" hidden></label><button type="button" id="rpx">✕</button></div></div><div><input class="nm" id="ba"><input class="nm" id="bwt" type="number" inputmode="decimal" min="0" step="0.1"><div class="phs"><label><div class="av b" id="bpv">+</div><input type="file" accept="image/*" id="bph" hidden></label><button type="button" id="bpx">✕</button></div></div></div></div>
 <div class="glass card"><h4 id="hsum"></h4><div class="tbl"><table id="tbl"></table></div></div>
@@ -235,21 +251,22 @@ body.bd .wrap{max-width:none;padding:8px 2vw}
 </div>
 
 <div class="v" id="v-judge">
-<div class="mini glass"><span class="r" id="mr"></span><span class="t" id="mt"></span><span class="b" id="mb"></span></div>
+<div class="mini glass"><span class="b" id="mb"></span><span class="t" id="mt"></span><span class="r" id="mr"></span></div>
 <div class="split" id="split">
-<div class="half r" data-k="r"><span class="nn" id="nr"></span><span class="big" id="sr">0</span><span class="rds" id="rr"></span><span class="pp" id="pr"></span></div>
 <div class="half b" data-k="b"><span class="nn" id="nb"></span><span class="big" id="sb">0</span><span class="rds" id="rb"></span><span class="pp" id="pb"></span></div>
+<div class="half r" data-k="r"><span class="nn" id="nr"></span><span class="big" id="sr">0</span><span class="rds" id="rr"></span><span class="pp" id="pr"></span></div>
 </div>
 <div class="note" id="jnote"></div>
 </div>
 
 <div class="v" id="v-rec"><div id="recbody">
+<div class="glass card" id="clkc"><button class="btn main" id="rclk" style="padding:22px;font-size:22px"></button></div>
 <div class="glass card"><h4 id="hmeas"></h4><div class="tbl"><table id="mtbl"></table></div><div class="prop" id="rprop"></div></div>
 <div class="glass card"><h4 id="hpen"></h4><div class="note" id="pennote" style="margin:0 0 8px"></div><div class="pen2" id="pen2"></div></div>
 <div class="note" id="fnote"></div>
 </div></div>
 
-<div class="v" id="v-board"><div class="note" id="last" style="font-size:3vw"></div></div>
+<div class="v" id="v-board"><div class="note" id="last" style="font-size:3vw"></div><div class="bjs" id="bjs"></div><div id="bwin"></div></div>
 </div>
 </div>
 
@@ -378,11 +395,14 @@ function award(k,type,by,p,auto){
 function onInput(id,x){
  if(x.join){const n=String(x.name||"");if(!S.ok[id]&&(S.ask[id]!==n||S.no[id])){S.ask[id]=n;delete S.no[id];push();render()}return}
  if(!S.ok[id]||!canScore())return;
- if(id==="rec"){if(PEN[x.type]){award(x.k,x.type,"T");push();render()}return}
- const j=+id.slice(1);if(!S.run||!(j>=1&&j<=5)||!(x.pts===1||x.pts===2)||(x.k!=="r"&&x.k!=="b"))return;
+ if(id==="rec"){if(x.type==="clk"){if(S.run!==!!x.run){S.run=!!x.run;push();render()}return}if(PEN[x.type]){award(x.k,x.type,"T");push();render()}return}
+ const j=+id.slice(1);
+ if(x.undo===true&&j>=1&&j<=5&&(x.k==="r"||x.k==="b")){const jl=S.jl=S.jl||[],i=jl.findIndex(e=>e.j===id&&e.k===x.k&&e.rd===S.round);if(i>=0){const e=jl.splice(i,1)[0],a=S.jt[id][e.k];a[S.round-1]=Math.max(0,a[S.round-1]-e.pts);delete S.votes[id];push();render()}return}
+ if(!S.run||!(j>=1&&j<=5)||!(x.pts===1||x.pts===2)||(x.k!=="r"&&x.k!=="b"))return;
  const now=Date.now();
  S.votes["j"+j]={k:x.k,pts:x.pts,at:now};
  S.jt["j"+j][x.k][S.round-1]+=x.pts;
+ (S.jl=S.jl||[]).unshift({j:"j"+j,k:x.k,pts:x.pts,rd:S.round});if(S.jl.length>300)S.jl.length=300;
 
  push();render();
 }
@@ -449,7 +469,20 @@ function tap(k,el){
  if(tp){clearTimeout(tp.timer);fire(tp.k,1);tp=null}
  tp={k,timer:setTimeout(()=>{const x=tp;tp=null;if(x)fire(x.k,1)},DBL)};
 }
-document.querySelectorAll(".half").forEach(el=>el.addEventListener("pointerdown",e=>{e.preventDefault();tap(el.dataset.k,el)}));
+function eraseLast(k){
+ if(tp&&tp.k===k){clearTimeout(tp.timer);tp=null;pop(k,"↺");return}
+ if(!(G&&G.ok&&G.ok[view]&&!G.over&&!G.done[G.round-1]&&!G.res&&!G.pend)){note("jnote",t().stopped);return}
+ if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+ send(view,{k,undo:true,n:Date.now(),name:myName});pop(k,"↺");
+}
+let sw=null;
+document.querySelectorAll(".half").forEach(el=>{
+ el.addEventListener("pointerdown",e=>{e.preventDefault();sw={k:el.dataset.k,x:e.clientX,y:e.clientY,done:false};try{el.setPointerCapture(e.pointerId)}catch(x){}});
+ el.addEventListener("pointermove",e=>{if(!sw||sw.done)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y,rot=$("stage").classList.contains("rot"),down=rot?-dx:dy,side=rot?dy:dx;
+  if(down>45&&Math.abs(side)<down*.8){sw.done=true;eraseLast(sw.k)}});
+ el.addEventListener("pointerup",e=>{if(!sw)return;const s0=sw;sw=null;if(!s0.done)tap(s0.k,el)});
+ el.addEventListener("pointercancel",()=>{sw=null});
+});
 
 /* ---------- navigation ---------- */
 function rcode(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return c}
@@ -497,7 +530,7 @@ $("reqs").onclick=e=>{const b=e.target.closest("button");if(!b||!S)return;const 
  delete S.ask[id];push();render()};
 $("accall").onclick=()=>{if(!S)return;for(const id in S.ask)S.ok[id]=S.ask[id]||"1";S.ask={};push();render()};
 $("askb").onclick=()=>{lastAsk=Date.now();send(view,{join:true,name:myName})};
-$("start").onclick=toggle;$("end").onclick=endRound;$("next").onclick=nextRound;$("undo").onclick=undo;$("reset").onclick=reset;
+$("end").onclick=endRound;$("next").onclick=nextRound;$("undo").onclick=undo;$("reset").onclick=reset;
 $("restm").onclick=e=>{if(e.target.closest("button[data-r]")&&S){S.restAck=true;push();render()}};
 $("pendm").onclick=e=>{const b=e.target.closest("button[data-p]");if(!b||!S||!S.pend)return;const P=S.pend;S.pend=null;
  if(b.dataset.p==="no"){undo();return}
@@ -573,11 +606,12 @@ function render(){
   $("pj").innerHTML=h;
   let jb="<tr><th>"+L.jd+"</th><th>"+L.red+"</th><th>"+L.blue+"</th><th>"+L.vote+"</th></tr>";
   for(let j=1;j<=5;j++){const id="j"+j,x=tl(m,id,"r",m.round),y=tl(m,id,"b",m.round);
-   jb+="<tr><td>"+lbl(m,id)+'</td><td class="tr">'+fn(x)+'</td><td class="tb2">'+fn(y)+'</td><td class="'+(x>y?"tr":"tb2")+'">'+(x===y?"–":"●")+"</td></tr>"}
+   const pm=(k,d)=>'<button class="pm" data-j="'+id+'" data-k="'+k+'" data-d="'+d+'"'+(open&&m.ok&&m.ok[id]?"":" disabled")+">"+(d>0?"+":"−")+"</button>";
+    jb+="<tr><td>"+lbl(m,id)+'</td><td class="tr">'+pm("r",-1)+" "+fn(x)+" "+pm("r",1)+'</td><td class="tb2">'+pm("b",-1)+" "+fn(y)+" "+pm("b",1)+'</td><td class="'+(x>y?"tr":"tb2")+'">'+(x===y?"–":"●")+"</td></tr>"}
   jb+="<tr><td>"+L.jav+'</td><td class="tr">'+fn(jav(m,"r",m.round))+'</td><td class="tb2">'+fn(jav(m,"b",m.round))+"</td><td></td></tr>";
   jb+="<tr><td>"+L.rpt+'</td><td class="tr">'+fn(recp(m,"r",m.round))+'</td><td class="tb2">'+fn(recp(m,"b",m.round))+"</td><td></td></tr>";
   jb+="<tr><td><b>"+L.tot+'</b></td><td class="tr"><b>'+fn(cur(m,"r"))+'</b></td><td class="tb2"><b>'+fn(cur(m,"b"))+"</b></td><td></td></tr>";
-  $("jtbl").innerHTML=jb;$("lead").textContent=leadText(m);
+  if($("jtbl").dataset.h!==jb){$("jtbl").dataset.h=jb;$("jtbl").innerHTML=jb}$("lead").textContent=leadText(m);
   const pm=$("pendm"),P=m.pend;
   if(!P)pm.style.display="none";
   else{pm.style.display="flex";const pk=JSON.stringify(P)+nm(m,P.k)+lang;
@@ -590,13 +624,13 @@ function render(){
   else{rm.style.display="flex";
    if(rm.dataset.k!==rk){rm.dataset.k=rk;const w=R.win,o=w?(w==="r"?"b":"r"):null,cn=k=>esc(nm(m,k)),cl=k=>"var(--"+(k==="r"?"red":"blue")+")";
     let q='<div class="mbox"><h3>'+L.resT+" "+R.round+'</h3><div class="cnt">'+cn("r")+" <b>"+R.r+"</b> · "+cn("b")+" <b>"+R.b+"</b> · "+L.draw+" <b>"+R.d+'</b></div><div class="jd">';
-    for(let j=1;j<=5;j++){const v=R.per["j"+j];q+='<i style="background:'+(v==="r"?cl("r"):v==="b"?cl("b"):"var(--bd)")+'"></i>'}
+    for(let j=1;j<=5;j++){const v=R.per["j"+j];q+='<i style="background:'+(v==="r"?cl("r"):v==="b"?cl("b"):"linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)")+'"></i>'}
     q+="</div>";
     q+='<div class="cnt">'+L.tot+": "+cn("r")+" <b>"+fn(R.tr)+"</b> · "+cn("b")+" <b>"+fn(R.tb)+"</b></div><div class=\"cnt\">"+L.ev.warn+": "+cn("r")+" <b>"+R.pr+"</b> · "+cn("b")+" <b>"+R.pb+"</b></div><div class=\"cnt\">"+L.ev.caut+": "+cn("r")+" <b>"+R.cr+"</b> · "+cn("b")+" <b>"+R.cb+"</b>"+(R.tbk?" — "+({warn:L.tbwn,caut:L.tbc,wt:L.tbw})[R.tbk]:"")+"</div>";
     if(w)q+='<button class="winb" data-w="'+w+'" style="--c:'+cl(w)+'">'+cn(w)+" "+L.resC+'</button><div class="oth"><button data-w="'+o+'">'+L.resO+": "+cn(o)+'</button><button data-w="d">'+L.draw+"</button></div>";
     else q+='<div class="cnt">'+L.resTie+'</div><button class="winb" data-w="r" style="--c:'+cl("r")+'">'+cn("r")+'</button><button class="winb" data-w="b" style="--c:'+cl("b")+'">'+cn("b")+'</button><div class="oth"><button data-w="d">'+L.draw+"</button></div>";
     rm.innerHTML=q+"</div>"}}
-  $("start").textContent=m.run?L.pause:(m.left<DUR?L.resume:L.start);$("start").disabled=!open;
+  renderRoster(m);
   $("end").textContent=L.end;$("end").disabled=!open;
   $("next").textContent=L.next;$("next").disabled=!fin||m.over||m.round>=MAXR;
   $("undo").textContent=L.undo;$("undo").disabled=!m.log.length;$("reset").textContent=L.reset;$("save").textContent=L.save;
@@ -621,7 +655,7 @@ function render(){
   tb+="<tr><td>"+L.jav+'</td><td class="tr">'+fn(jav(m,"r",m.round))+'</td><td class="tb2">'+fn(jav(m,"b",m.round))+"</td></tr>";
   tb+="<tr><td>"+L.rpt+'</td><td class="tr">'+fn(recp(m,"r",m.round))+'</td><td class="tb2">'+fn(recp(m,"b",m.round))+"</td></tr>";
   tb+="<tr><td><b>"+L.tot+'</b></td><td class="tr"><b>'+fn(cur(m,"r"))+'</b></td><td class="tb2"><b>'+fn(cur(m,"b"))+"</b></td></tr>";
-  $("mtbl").innerHTML=tb;$("rprop").textContent=leadText(m);
+  $("mtbl").innerHTML=tb;$("rprop").textContent=leadText(m);$("rclk").textContent=m.run?"⏸ "+L.pause:"▶ "+(m.left<DUR?L.resume:L.start);$("rclk").disabled=!open;
   const key=lang+"|"+nm(m,"r")+"|"+nm(m,"b");
   if($("pen2").dataset.k!==key){$("pen2").dataset.k=key;let q="";
    ["r","b"].forEach(k=>{q+='<div class="pcol '+k+'"><h5>'+esc(L.penof+" "+nm(m,k))+"</h5>";
@@ -632,7 +666,14 @@ function render(){
   document.querySelectorAll("#pen2 i").forEach(i=>{const c=i.dataset.c;i.textContent=((m.pen&&m.pen[c[0]]&&m.pen[c[0]][c.slice(1)])||0)});
   document.querySelectorAll("#pen2 button").forEach(b=>b.disabled=!open);
  }else if(view==="board"){
-  $("last").textContent="";
+   $("last").textContent="";
+   {const fin=m.done[m.round-1];let h="";
+    for(let j=1;j<=5;j++){const id="j"+j,ap=m.ok&&m.ok[id],v=m.votes&&m.votes[id],x=tl(m,id,"r",m.round),y=tl(m,id,"b",m.round),n=ap&&m.ok[id]!=="1"?esc(m.ok[id]):"";
+     let c="bj"+(ap?"":" off");if(fin&&ap)c+=x>y?" r":y>x?" b":" d";else if(v)c+=" pulse";
+     h+='<div class="'+c+'"><b>'+j+"</b>"+(n?"<small>"+n+"</small>":"")+"</div>"}
+    if($("bjs").dataset.h!==h){$("bjs").dataset.h=h;$("bjs").innerHTML=h}
+    const w=fin==="r"||fin==="b"?fin:"",bt=fin?'<div class="bw '+(w||"d")+'">'+esc(m.msg||"")+'</div><div class="brw">'+L.rwon+": "+esc(nm(m,"r"))+" "+m.rw.r+" – "+m.rw.b+" "+esc(nm(m,"b"))+"</div>":"";
+    if($("bwin").dataset.h!==bt){$("bwin").dataset.h=bt;$("bwin").innerHTML=bt}}
  }else{
   $("mr").textContent=(m.rw&&m.rw.r)||0;$("mb").textContent=(m.rw&&m.rw.b)||0;$("sr").textContent=fn(tl(m,view,"r",m.round));$("sb").textContent=fn(tl(m,view,"b",m.round));
   ["r","b"].forEach(k=>{let a=[];for(let i=1;i<=m.round;i++)a.push("R"+i+": "+fn(tl(m,view,k,i)));$(k==="r"?"rr":"rb").textContent=a.join("  ·  ")});{const rl2=m.rest&&Date.now()<m.rest?Math.ceil((m.rest-Date.now())/1000):0;$("mt").textContent=fmt(rl2||left);$("mt").classList.toggle("rest",rl2>0)}
@@ -700,6 +741,117 @@ function saveResult(){
  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
 $("save").addEventListener("click",saveResult);
+
+/* ---------- texts ---------- */
+T.en.tapHint="Tap your fighter's side. Double tap = 2 points. Swipe down = erase last point.";
+T.ar.tapHint="المس جهة لاعبك. لمستان سريعتان = نقطتان. اسحب للأسفل = حذف آخر نقطة.";
+T.en.hros="Players list (Excel / CSV)";T.ar.hros="قائمة اللاعبين (Excel / CSV)";
+T.en.imp="📂 Import players";T.ar.imp="📂 استيراد اللاعبين";
+T.en.tmpl="Template";T.ar.tmpl="نموذج";
+T.en.impok="players loaded";T.ar.impok="لاعب تم تحميلهم";
+T.en.imphint="Columns: Name · Association · Weight · Category";T.ar.imphint="الأعمدة: الاسم · الجمعية · الوزن · الفئة";
+T.en.impnone="No players found in the file";T.ar.impnone="لا يوجد لاعبون في الملف";
+T.en.imperr="Could not read the file. Use .xlsx or .csv";T.ar.imperr="تعذّر قراءة الملف. استعمل .xlsx أو .csv";
+T.en.impxls="Old .xls is not supported: save it as .xlsx or CSV";T.ar.impxls="صيغة .xls القديمة غير مدعومة: احفظ الملف كـ .xlsx أو CSV";
+
+/* ---------- chief: +/- on each corner judge's points ---------- */
+$("jtbl").onclick=e=>{const b=e.target.closest("button[data-j]");if(!b||b.disabled||!S||!canScore())return;
+ const id=b.dataset.j,k=b.dataset.k,d=+b.dataset.d,i=S.round-1;if(!S.ok[id])return;
+ const a=S.jt[id][k],jl=S.jl=S.jl||[];
+ if(d>0){a[i]+=1;jl.unshift({j:id,k,pts:1,rd:S.round});if(jl.length>300)jl.length=300}
+ else{if(a[i]<=0)return;a[i]-=1;const x=jl.findIndex(q=>q.j===id&&q.k===k&&q.rd===S.round);if(x>=0){if(jl[x].pts>1)jl[x].pts-=1;else jl.splice(x,1)}}
+ delete S.votes[id];push();render()};
+
+/* ---------- recorder: start / stop the clock ---------- */
+$("rclk").onclick=()=>{if(!G||G.over||G.done[G.round-1]||G.res||G.pend)return;send("rec",{k:"r",type:"clk",run:!G.run,n:Date.now(),name:myName})};
+
+/* ---------- players list from Excel (.xlsx) or CSV ---------- */
+var ROS=[],ROSV=0,impMsg="";
+try{ROS=JSON.parse(localStorage.getItem("sanda-roster")||"[]")||[]}catch(e){ROS=[]}
+function saveRoster(){ROSV++;try{localStorage.setItem("sanda-roster",JSON.stringify(ROS))}catch(e){}}
+const xmlDec=x=>x.replace(/&#x([0-9a-f]+);/gi,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");
+const xmlT=x=>{let o="",m;const re=/<t\b[^>]*>([\s\S]*?)<\/t>/g;while((m=re.exec(x)))o+=m[1];return xmlDec(o)};
+async function unzip(buf){
+ const u8=new Uint8Array(buf),dv=new DataView(buf);let e=u8.length-22;
+ while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error("zip");
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+ for(let i=0;i<n;i++){
+  if(dv.getUint32(p,true)!==0x02014b50)break;
+  const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(!/^xl\/(sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(name))continue;
+  const ds=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=u8.subarray(ds,ds+csz);
+  let data=raw;
+  if(meth===8)data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  else if(meth!==0)throw new Error("zip method");
+  out[name]=new TextDecoder().decode(data);
+ }
+ return out;
+}
+function sheetRows(files){
+ const ss=[];if(files["xl/sharedStrings.xml"]){let m;const re=/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g;while((m=re.exec(files["xl/sharedStrings.xml"])))ss.push(xmlT(m[1]||""))}
+ const nm=Object.keys(files).filter(k=>/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]))[0];
+ if(!nm)return[];
+ const rows=[];let rm;const rr=/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g;
+ while((rm=rr.exec(files[nm]))){const row=[];let cm,ci=0;const cr=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,inner=rm[1]||"";
+  while((cm=cr.exec(inner))){const at=cm[1]||"",body=cm[2]||"",ref=(at.match(/\br="([A-Z]+)\d*"/)||[])[1],ty=(at.match(/\bt="(\w+)"/)||[])[1];
+   const col=ref?ref.split("").reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1:ci;ci=col+1;
+   let v="";const vm=body.match(/<v>([\s\S]*?)<\/v>/);
+   if(ty==="s")v=ss[+(vm&&vm[1])]||"";else if(ty==="inlineStr")v=xmlT(body);else v=vm?xmlDec(vm[1]):"";
+   row[col]=String(v).trim()}
+  rows.push(row)}
+ return rows;
+}
+function parseCSV(txt){
+ txt=txt.replace(/^\uFEFF/,"");let sep=null;
+ const m0=txt.match(/^sep=(.)\r?\n/i);if(m0){sep=m0[1];txt=txt.slice(m0[0].length)}
+ const first=txt.split(/\r?\n/)[0]||"";
+ const d=sep||[";","\t",","].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ const rows=[];let row=[],cur="",q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===d){row.push(cur.trim());cur=""}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&txt[i+1]==="\n")i++;row.push(cur.trim());rows.push(row);row=[];cur=""}
+  else cur+=ch}
+ if(cur||row.length){row.push(cur.trim());rows.push(row)}
+ return rows;
+}
+function rowsToPlayers(rows){
+ rows=rows.filter(r=>r&&r.some(c=>c));if(!rows.length)return[];
+ const H={n:/name|nom\b|player|fighter|athlete|الاسم|اسم|لاعب|متنافس/i,a:/assoc|club|team|nation|country|ligue|city|نادي|جمعية|فريق|ولاية|دولة|جهة/i,w:/weight|wt\b|kg|poids|وزن/i,c:/categ|class|division|فئة|صنف/i};
+ const hit={};(rows[0]||[]).forEach((c,i)=>{for(const k in H)if(hit[k]===undefined&&H[k].test(String(c||"")))hit[k]=i});
+ let map={n:0,a:1,w:2,c:3},start=0;
+ if(Object.keys(hit).length&&!(rows[0]||[]).some(c=>/^\d+([.,]\d+)?$/.test(String(c||"").trim()))){map=Object.assign({n:-1,a:-1,w:-1,c:-1},hit);start=1}
+ const out=[];
+ for(let i=start;i<rows.length&&out.length<300;i++){const r=rows[i],g=k=>map[k]>=0?String(r[map[k]]==null?"":r[map[k]]).trim():"";
+  const n=g("n");if(!n)continue;const f=parseFloat(g("w").replace(",","."));
+  out.push({n:n.slice(0,40),a:g("a").slice(0,40),w:isNaN(f)?"":String(Math.round(f*10)/10),c:g("c")})}
+ return out;
+}
+$("impf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const L=t();
+ try{let rows;
+  if(/\.xlsx$/i.test(f.name)){if(typeof DecompressionStream==="undefined")throw 0;rows=sheetRows(await unzip(await f.arrayBuffer()))}
+  else if(/\.xls$/i.test(f.name)){impMsg=L.impxls;render();return}
+  else rows=parseCSV(await f.text());
+  const p=rowsToPlayers(rows);if(!p.length){impMsg=L.impnone;render();return}
+  ROS=p;impMsg="";saveRoster();render()}
+ catch(x){impMsg=L.imperr;render()}};
+$("impx").onclick=()=>{ROS=[];impMsg="";saveRoster();render()};
+$("tmpl").onclick=()=>{const csv="\uFEFFsep=;\r\nName;Association;Weight;Category\r\nAhmed Ben Ali;Tunis Club;60;شباب\r\nSami Trabelsi;Sfax Club;60;شباب\r\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="sanda-players-template.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+["r","b"].forEach(k=>$(k+"sel").onchange=e=>{if(!S)return;const p=ROS[+e.target.value];if(!p)return;
+ S[k+"n"]=p.n;S[k+"a"]=p.a;S[k+"wt"]=p.w;if(p.c)S.cat=p.c;push();render()});
+function renderRoster(m){
+ const L=t(),R=ROS||[];$("hros").textContent=L.hros;$("impt").textContent=L.imp;$("tmpl").textContent=L.tmpl;
+ $("impn").textContent=impMsg||(R.length?R.length+" "+L.impok:L.imphint);
+ $("rsw").style.display=R.length?"grid":"none";
+ const key=lang+"|"+ROSV;
+ ["rsel","bsel"].forEach((id,ix)=>{const el=$(id);
+  if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML='<option value="">'+(ix?L.blue:L.red)+" ▾</option>"+R.map((p,i)=>'<option value="'+i+'">'+esc(p.n+(p.a?" · "+p.a:"")+(p.w?" · "+p.w+" kg":""))+"</option>").join("")}
+  if(document.activeElement!==el){const k=ix?"b":"r",i=R.findIndex(p=>p.n===m[k+"n"]&&(p.a||"")===(m[k+"a"]||""));el.value=i<0?"":String(i)}});
+}
 </script>
 </body>
 </html>
