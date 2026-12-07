@@ -90,8 +90,7 @@ http.createServer(async (req, res) => {
     if (x.join === true) { r.touched = Date.now(); broadcast(r, "input", { id: role, join: true, name: String(x.name || "").slice(0, 24) }); return reply(res, 200); }
     if (x.k !== "r" && x.k !== "b") return reply(res, 400);
     const msg = { id: role, k: x.k, n: Date.now() };
-    if (role === "rec") { if (!["warn", "caut", "wd", "ko", "pass", "seq", "fall", "out", "cnt", "clk"].includes(x.type)) return reply(res, 400); msg.type = x.type; if (x.type === "clk") msg.run = x.run === true; }
-    else if (x.undo === true) { msg.undo = true; }
+    if (role === "rec") { if (!["warn", "caut", "wd", "ko", "pass", "seq", "fall", "out", "cnt"].includes(x.type)) return reply(res, 400); msg.type = x.type; }
     else { if (x.pts !== 1 && x.pts !== 2) return reply(res, 400); msg.pts = x.pts; }
     r.touched = Date.now(); broadcast(r, "input", msg); return reply(res, 200);
   }
