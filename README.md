@@ -36,6 +36,3 @@ Save after each bout, because the server only keeps scores in memory.
 - **Players from Excel**: on the chief screen press *Import players* and choose an `.xlsx` or `.csv` file with columns Name, Association, Weight, Category (press *Template* for an example). Then choose the red and blue fighters from the two drop-down lists. The list is kept on the chief's device.
 - **Corner screen**: blue is on the left, red on the right. A judge who scores a round equal shows as a half red / half blue circle on the display.
 - The old manual fighter fields (category, name, association, weight) are gone; fighters come from the imported list, and only the photo upload stays.
-
-## Serverless (free) version
-See `README_FIREBASE.md`: host the `public` folder anywhere and use a free Firebase Realtime Database instead of `server.js`.
