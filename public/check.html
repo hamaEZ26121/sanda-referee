@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Database check</title>
+<script src="config.js"></script></head>
+<body style="font-family:system-ui,sans-serif;background:#0b1020;color:#eef;padding:20px;max-width:640px;margin:auto">
+<h2>Sanda Referee: database check</h2><ul id="o" style="line-height:1.9;padding-left:20px"></ul>
+<script>
+const o=document.getElementById("o"),add=(ok,m)=>o.insertAdjacentHTML("beforeend","<li>"+(ok?"✅":"❌")+" "+m+"</li>");
+(async()=>{
+ const U=(window.SANDA_DB||"").replace(/\/+$/,"");
+ if(!U){add(false,"public/config.js has no database address yet (window.SANDA_DB is empty).");return}
+ add(true,"Database address: "+U);
+ const u=p=>U+"/r/ZZ00"+p+".json";
+ try{
+  let r=await fetch(u("/t")+"?print=silent",{method:"PUT",body:JSON.stringify("check")});add(r.ok,"Writing is allowed (HTTP "+r.status+"). If this is red, publish database.rules.json in the Firebase console.");
+  r=await fetch(u("/t"));add((await r.json())==="check","Reading back works.");
+  r=await fetch(u("/junk")+"?print=silent",{method:"PUT",body:JSON.stringify("x")});add(!r.ok,"Rules reject unknown fields (HTTP "+r.status+"). If this is red the rules were not published.");
+  await new Promise(res=>{let got=false;const es=new EventSource(u(""));
+   es.addEventListener("put",()=>{if(!got){got=true;add(true,"Live stream works (this is what keeps all phones in sync).");es.close();res()}});
+   es.onerror=()=>{if(!got){got=true;add(false,"Live stream failed. Check the address and the rules.");es.close();res()}};
+   setTimeout(()=>{if(!got){got=true;add(false,"Live stream timed out.");es.close();res()}},8000)});
+  await fetch(u("")+"?print=silent",{method:"DELETE"});add(true,"Test data cleaned up.");
+ }catch(e){add(false,"Error: "+e.message)}
+ add(true,"Finished. When every line is green, the app is ready to use.");
+})();
+</script></body></html>
